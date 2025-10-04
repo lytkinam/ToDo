@@ -4,7 +4,7 @@ from .serializers import ProjectSerializer, ToDoSerializer
 from rest_framework.pagination import LimitOffsetPagination
 from .filters import ProjectFilter, ToDoFilterSet
 from rest_framework.response import Response
-from rest_framework.mixins import ListModelMixin, RetrieveModelMixin, CreateModelMixin, UpdateModelMixin
+from rest_framework.mixins import DestroyModelMixin, ListModelMixin, RetrieveModelMixin, CreateModelMixin, UpdateModelMixin
 from djangorestframework_camel_case.render import CamelCaseJSONRenderer, CamelCaseBrowsableAPIRenderer
 from django.shortcuts import render
 
@@ -20,7 +20,7 @@ class ProjectViewSet(ModelViewSet):
     pagination_class = ProjectPagination
     filterset_class = ProjectFilter
 
-class ToDoViewSet(GenericViewSet, ListModelMixin, RetrieveModelMixin, CreateModelMixin, UpdateModelMixin):
+class ToDoViewSet(GenericViewSet, ListModelMixin, RetrieveModelMixin, CreateModelMixin, UpdateModelMixin, DestroyModelMixin):
     serializer_class = ToDoSerializer
     queryset = ToDo.objects.all()
     pagination_class = ToDoPagination
